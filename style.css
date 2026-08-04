@@ -1,0 +1,81 @@
+body {
+
+
+    font-family: Georgia, serif;
+    background-color: #e9c798;
+    text-align: center;
+    padding: 50px;
+
+}
+
+h1 { 
+
+    font-size: 50px;
+
+}
+
+button {
+
+background-color: #6b8e6b;
+color:white;
+border: none;
+border-radius: 10px;
+padding: 12px 20px; 
+font-family: Georgia, serif;
+font-size: 16px;
+cursor: pointer;
+
+
+
+}
+
+
+input{
+
+
+    width: 300px;
+    padding: 12px;
+    border-radius: 8px;
+
+
+
+}
+
+#listaLivros{
+
+
+    margin-top: 30px;
+
+
+}
+
+.livro{
+
+
+    width: 350px;
+    margin: 15px auto;
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 15);
+    font-size: 20px;
+
+
+}
+
+button:hover{
+
+    background-color: #5a785a;
+    transform: scale(1.05);
+
+}
+
+input{
+
+
+    margin: 10px;
+    border: 1px solid #c5a880;
+
+
+
+}
