@@ -1,3 +1,4 @@
+
 let livros = [];
 
 
@@ -26,6 +27,7 @@ function adicionarLivros() {
     salvarLivros();
     atualizarLista();
 
+    
     document.getElementById("nomeLivro").value = "";
 }
 
@@ -51,6 +53,9 @@ function atualizarLista() {
     livros.forEach(function(livro) {
         document.getElementById("listaLivros").innerHTML += "<div class='livro'>📖" + livro + "</div>";
     });
+
+    
+    document.getElementById("listaLivros").innerHTML += "<p>Você tem " + livros.length + " livro(s) na sua biblioteca 📖</p>";
 }
 
 
