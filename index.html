@@ -45,8 +45,17 @@
 <h2>💭 Quero ler</h2>
 <p>Sua lista de próximos livros ✨</p>
     </section>
-    
-
+    <section style="margin-top:36px;text-align:center">
+<h2>✨ Sugestão pra você</h2>
+<img id="capa" style="width:180px;border-radius:14px;box-shadow:0 10px 24px rgba(0,0,0,.4)">
+<p id="sugestao"></p>
+</section>
+<script>
+const livros=[["O Vilarejo","Raphael Montes"],["Jantar Secreto","Raphael Montes"],["It","Stephen King"],["O Iluminado","Stephen King"],["A Paciente Silenciosa","Alex Michaelides"],["Verity","Colleen Hoover"],["A Empregada","Freida McFadden"]];
+const [t,a]=livros[Math.floor(Math.random()*livros.length)];
+document.getElementById("sugestao").textContent=t+" — "+a;
+fetch("https://openlibrary.org/search.json?title="+encodeURIComponent(t)+"&author="+encodeURIComponent(a)+"&limit=1").then(r=>r.json()).then(d=>{const c=d.docs[0]&&d.docs[0].cover_i;if(c)document.getElementById("capa").src="https://covers.openlibrary.org/b/id/"+c+"-L.jpg";});
+</script>
 
 </body>
 </html>
