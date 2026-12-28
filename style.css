@@ -1,59 +1,8 @@
-body {
-    font-family: Georgia, serif;
-    background-color: #232030;
-    color: #e8dcc8;
-    text-align: center;
-    padding: 50px;
-}
-
-h1 {
-    font-size: 60px;
-    color: #c084fc;
-}
-
-button {
-    background-color: #7c3aed;
-    color: white;
-    border: none;
-    border-radius: 10px;
-    padding: 12px 20px;
-    font-family: Georgia, serif;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-input {
-    width: 300px;
-    padding: 12px;
-    border-radius: 8px;
-    margin: 10px;
-    border: 1px solid #7c3aed;
-    background-color: #2f2b44;
-    color: #f5f0e6;
-    font-family: Georgia, serif;
-    font-size: 16px;
-}
-
-input::placeholder {
-    color: #b8b0c9;
-}
-
-#listaLivros {
-    margin-top: 30px;
-}
-
-.livro {
-    width: 350px;
-    margin: 15px auto;
-    background: #2f2b44;
-    color: #f5f0e6;
-    padding: 15px;
-    border-radius: 20px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-    font-size: 20px;
-}
-
-button:hover {
-    background-color: #6d28d9;
-    transform: scale(1.05);
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,serif;background:linear-gradient(180deg,#1a1033,#3a1f5d 60%,#5b2a86);color:#fff;min-height:100vh;font-size:19px;padding:20px}
+h1{font-size:42px;text-align:center;color:#f5c86b}
+h2,h3{color:#f5c86b}
+input,select{width:100%;padding:16px;margin:10px 0;border-radius:14px;border:1px solid #b79ad6;font-size:18px;background:rgba(255,255,255,.95)}
+button{font-size:18px;padding:16px 22px;border-radius:14px;border:none;background:#b04a8a;color:#fff;font-weight:bold;margin:8px 6px 8px 0}
+li{background:rgba(255,255,255,.12);padding:18px;border-radius:16px;margin:12px 0;list-style:none}
+ul{padding:0}
