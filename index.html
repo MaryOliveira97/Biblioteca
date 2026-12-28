@@ -1,61 +1,20 @@
-<!DOCTYPE html>
-
-<html>
-
-<head>
-
-    <title>Minha Biblioteca</title>
-    <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#5b2a86">
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('service-worker.js')</script>
-    
-    <link rel="stylesheet" href="style.css">
-
-</head>
-
-<body>
-
-
-    <h1>☕ Minha Biblioteca</h1>
-
-     <input
-     type="text"
-     id="nomeLivro"
-     placeholder="Qual livro voce deseja adicionar?"
-     >
-     <button onclick="adicionarLivros()">Adicionar</button>
-
-     <div id="listaLivros"></div>
-
-     <input
-     type="text"
-     id="nomeRemover"
-     placeholder="Qual livro voce deseja remover?"
-     >
-     <button onclick= "removerLivros()">Remover</button>
-
-
-     <script src="script.js"></script>
-
-    <section style="margin-top:36px">
-<h2>📖 Lendo agora</h2>
-<p>Adicione aqui o livro que você está lendo</p>
-<h2>✅ Lidos</h2>
-<p>Seus livros terminados ficam aqui</p>
-<h2>💭 Quero ler</h2>
-<p>Sua lista de próximos livros ✨</p>
-    </section>
-    <section style="margin-top:36px;text-align:center">
-<h2>✨ Sugestão pra você</h2>
-<img id="capa" style="width:180px;border-radius:14px;box-shadow:0 10px 24px rgba(0,0,0,.4)">
-<p id="sugestao"></p>
-</section>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dream Library</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#5b2a86"><link rel="stylesheet" href="style.css"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('service-worker.js')</script></head><body>
+<h1>☕ Dream Library</h1>
+<input id="busca" placeholder="🔎 Buscar nos seus livros...">
+<section><h2>📖 Lendo agora</h2><input id="in-lendo" placeholder="Livro que está lendo"><button onclick="add('lendo')">Adicionar</button><ul id="lista-lendo"></ul></section>
+<section><h2>✅ Lidos</h2><input id="in-lidos" placeholder="Livro que já leu"><button onclick="add('lidos')">Adicionar</button><ul id="lista-lidos"></ul></section>
+<section><h2>💭 Quero ler</h2><input id="in-quero" placeholder="Livro que quer ler"><button onclick="add('quero')">Adicionar</button><ul id="lista-quero"></ul></section>
+<section style="text-align:center"><h2>✨ Sugestão pra você</h2><img id="capa" style="width:190px;border-radius:14px;box-shadow:0 10px 24px rgba(0,0,0,.4)"><p id="sugestao"></p></section>
 <script>
+let dados=JSON.parse(localStorage.getItem('dreamLibrary')||'{"lendo":[],"lidos":[],"quero":[]}');
+function salvar(){localStorage.setItem('dreamLibrary',JSON.stringify(dados))}
+function mostrar(){['lendo','lidos','quero'].forEach(k=>{document.getElementById('lista-'+k).innerHTML=dados[k].map((l,i)=>`<li>📚 ${l} <button onclick="remover('${k}',${i})">Remover</button></li>`).join('')})}
+function add(k){const v=document.getElementById('in-'+k).value.trim();if(!v)return;dados[k].push(v);document.getElementById('in-'+k).value='';salvar();mostrar()}
+function remover(k,i){dados[k].splice(i,1);salvar();mostrar()}
+document.getElementById('busca').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('li').forEach(li=>li.style.display=li.textContent.toLowerCase().includes(q)?'':'none')});
+mostrar();
 const livros=[["O Vilarejo","Raphael Montes"],["Jantar Secreto","Raphael Montes"],["It","Stephen King"],["O Iluminado","Stephen King"],["A Paciente Silenciosa","Alex Michaelides"],["Verity","Colleen Hoover"],["A Empregada","Freida McFadden"]];
 const [t,a]=livros[Math.floor(Math.random()*livros.length)];
-document.getElementById("sugestao").textContent=t+" — "+a;
-fetch("https://openlibrary.org/search.json?title="+encodeURIComponent(t)+"&author="+encodeURIComponent(a)+"&limit=1").then(r=>r.json()).then(d=>{const c=d.docs[0]&&d.docs[0].cover_i;if(c)document.getElementById("capa").src="https://covers.openlibrary.org/b/id/"+c+"-L.jpg";});
-</script>
-
-</body>
-</html>
+document.getElementById('sugestao').textContent=t+' — '+a;
+fetch('https://openlibrary.org/search.json?title='+encodeURIComponent(t)+'&author='+encodeURIComponent(a)+'&limit=1').then(r=>r.json()).then(d=>{const c=d.docs[0]&&d.docs[0].cover_i;if(c)document.getElementById('capa').src='https://covers.openlibrary.org/b/id/'+c+'-L.jpg'});
+</script></body></html>
